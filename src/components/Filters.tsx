@@ -1,19 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './Art.tsx'
-import { WheelPicker } from './components/motion/wheel-picker'
-import { Switch } from './components/motion/switch'
-import './styles/beui.css'
-import './styles/filters.css'
+import { WheelPicker } from './motion/wheel-picker'
+import '../styles/beui.css'
+import '../styles/filters.css'
+import { sorting } from '../sorting'
 
-const sorting = [
-  { label: 'Best match', value: '' },
-  { label: 'Name A–Z', value: 'name' },
-  { label: 'Name Z–A', value: '-name' },
-  { label: 'Newest first', value: '-date' },
-  { label: 'Oldest first', value: 'date' },
-  { label: 'Highest capital', value: '-capital' },
-  { label: 'Lowest capital', value: 'capital' },
-]
 const titles = ['State', 'Status', 'Sort by']
 const icons = ['location', 'status', 'sort'] as const
 type Props = {
@@ -35,7 +26,6 @@ export default function Filters({
   apply,
 }: Props) {
   const [active, setActive] = useState<number | null>(null)
-  const [sound, setSound] = useState(false)
   const [region, setRegion] = useState(state)
   const [condition, setCondition] = useState(status)
   const [order, setOrder] = useState(sort)
@@ -164,7 +154,7 @@ export default function Filters({
                     onValueChange={change[i]}
                     itemHeight={54}
                     visibleCount={5}
-                    sound={sound}
+                    sound
                   />
                   <button
                     className="wheel-step next"
@@ -180,11 +170,6 @@ export default function Filters({
           </div>
 
           <div className="picker-actions">
-            <Switch
-              checked={sound}
-              onCheckedChange={setSound}
-              label="Tick sound"
-            />
             <button
               className="picker-reset"
               onClick={() => {

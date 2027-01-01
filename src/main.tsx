@@ -1,18 +1,19 @@
+import { ReportButton } from './reports/ReportButton'
 import { lazy, Suspense } from 'react'
 import { useLayoutEffect, useState, useRef, useEffect, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import { parseCompanies, type Company } from './data.ts'
 import { prepare, search, type Hit } from './search.ts'
-import { Icon, Skyline } from './Art.tsx'
+import { Icon, Skyline } from './components/Art.tsx'
 import './styles/style.css'
 import './styles/home.css'
 import './styles/glass.css'
 import '@fontsource-variable/manrope'
 import '@fontsource/instrument-serif/latin-400-italic.css'
 import './styles/precision.css'
-import { Wave } from './Wave.tsx'
-import { Pagination } from './Pagination'
-import { Guide } from './Guide.tsx'
+import { Wave } from './components/Wave.tsx'
+import { Pagination } from './components/Pagination'
+import { Guide } from './components/Guide.tsx'
 
 // A tab left open across builds may still request an old, hashed asset.
 function ReloadControl() {
@@ -23,7 +24,7 @@ function ReloadControl() {
   )
 }
 const Filters = lazy(() =>
-  import('./Filters.tsx').catch(() => ({ default: ReloadControl })),
+  import('./components/Filters.tsx').catch(() => ({ default: ReloadControl })),
 )
 const money = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -295,7 +296,9 @@ function App() {
       list.includes(c) ? list.filter((x) => x !== c) : [...list, c].slice(0, 3),
     )
   }
-  function row({ company: c, reason, alias }: Hit) {
+  const reportContext = { query, state, status, sort }
+  function row(hit: Hit) {
+    const { company: c, reason, alias } = hit
     const checked = selected.includes(c)
     return (
       <tr key={c.cin} className={checked ? 'chosen' : ''}>
@@ -328,7 +331,10 @@ function App() {
                 {reason}
               </div>
             )}
-            <CopyNumber cin={c.cin} />
+            <div className="record-tools">
+              <CopyNumber cin={c.cin} />
+              <ReportButton {...reportContext} hits={[hit]} single />
+            </div>
           </div>
         </td>
         <td>{c.state}</td>
@@ -474,15 +480,24 @@ function App() {
         ) : (
           <div className="wrap results" ref={results} tabIndex={-1}>
             <div className="bar between">
-              <h2 aria-live="polite">
-                {failed
-                  ? 'Directory unavailable'
-                  : !rows.length
-                    ? 'Loading companies…'
-                    : message
-                      ? 'Check your search'
-                      : count + ' ' + (count === 1 ? 'company' : 'companies')}
-              </h2>
+              <div className="result-heading">
+                <h2 aria-live="polite">
+                  {failed
+                    ? 'Directory unavailable'
+                    : !rows.length
+                      ? 'Loading companies…'
+                      : message
+                        ? 'Check your search'
+                        : count + ' ' + (count === 1 ? 'company' : 'companies')}
+                </h2>
+                {count > 0 && (
+                  <ReportButton
+                    {...reportContext}
+                    hits={ordered}
+                    single={false}
+                  />
+                )}
+              </div>
               <div className="tools">
                 {(state || status) && (
                   <button

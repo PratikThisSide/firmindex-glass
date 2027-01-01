@@ -681,3 +681,44 @@ dialog.picker {
     }
   }
 }
+
+.result-heading, .record-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.report-all button, .report-one button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #006157;
+  border-radius: 10px;
+  min-height: 32px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.report-all button {
+  background: #e1f6f1;
+  border: 1px solid #acdcd3;
+  padding-inline: 13px;
+  min-height: 40px;
+}
+.report-one button:hover, .report-all button:hover {
+  background: #c5eee5;
+}
+.report-one small, .report-all small {
+  display: block;
+  color: #8f3513;
+  max-width: 200px;
+}
+@media (max-width: 900px) {
+  .record-tools .number { margin-right: 0; }
+  .report-one button, .report-all button { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .result-heading { gap: 6px; }
+}

@@ -175,38 +175,6 @@ dialog.picker {
   padding-top: 24px;
   gap: 14px;
 }
-.picker-actions > span {
-  min-height: 44px;
-}
-.picker-actions [role='switch'] {
-  border-radius: 30px;
-  min-height: 0;
-  width: 44px;
-  height: 26px;
-  padding: 3px;
-  background: #799395;
-  box-shadow:
-    inset 0 1px 4px #001d2340,
-    0 1px 1px white;
-}
-.picker-actions [role='switch'][aria-checked='true'] {
-  background: #00776a;
-}
-.picker-actions [role='switch'] > div {
-  width: 20px;
-  height: 20px;
-  border-radius: 100%;
-  background: linear-gradient(125deg, white, #e8f8f7);
-  box-shadow:
-    var(--shine),
-    0 1px 4px #15333355;
-}
-.picker-actions label {
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 44px;
-}
-
 .picker-actions .picker-reset,
 .picker-actions .primary {
   height: 52px;
@@ -323,11 +291,6 @@ dialog.picker {
     grid-template-columns: 1fr 1.8fr;
     gap: 10px;
     padding-top: 12px;
-  }
-  .picker-actions > span {
-    grid-column: 1/-1;
-    justify-content: space-between;
-    flex-direction: row-reverse;
   }
   .picker-actions .primary,
   .picker-actions .picker-reset {

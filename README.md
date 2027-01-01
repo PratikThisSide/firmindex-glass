@@ -6,6 +6,10 @@ Search 600 fictional Indian companies by registered name, former name or Corpora
 
 ![FirmIndex search with three example queries and a teal particle wave](docs/screenshots/home.png)
 
+## PDF reports
+
+Choose **Export all to PDF** beside the result count to include every matching company across pages, in the current sort order with filters applied. Choose **PDF** beside a CIN for a one-page profile. Both include all seven CSV fields, the search, match reason and generation date. Reports use fictional data. The browser loads pdf-lib on demand and creates the file locally.
+
 ## Try it
 
 Press `/` to focus search. Type a query and press Enter, or choose an example. Results update as you edit. Escape in the field clears the search. The homepage stays empty until you run a search.
@@ -51,9 +55,11 @@ A scan of 600 prepared records keeps ranking easy to inspect and test. There are
 | --- | --- |
 | [src/main.tsx](src/main.tsx) | React state, loading, keyboard shortcuts, search, results, clipboard and comparison |
 | [src/data.ts](src/data.ts), [src/search.ts](src/search.ts) | Validation, scoring and filters |
-| [src/Filters.tsx](src/Filters.tsx), [src/Pagination.tsx](src/Pagination.tsx) | Filter dialog, sorting and 20 results per page |
-| [src/components/motion](src/components/motion), [src/lib](src/lib) | BeUI wheel picker, switch, touch and optional sound helpers |
-| [src/Wave.tsx](src/Wave.tsx), [src/Art.tsx](src/Art.tsx), [src/Guide.tsx](src/Guide.tsx), [src/styles](src/styles) | WebGL wave, SVG illustration, interactive guide and responsive glass styling |
+| [src/components/Filters.tsx](src/components/Filters.tsx), [src/components/Pagination.tsx](src/components/Pagination.tsx) | Filter dialog, sorting and 20 results per page |
+| [src/components/motion](src/components/motion), [src/lib](src/lib) | BeUI wheel picker, touch and tick sound helpers |
+| [src/components/Wave.tsx](src/components/Wave.tsx), [src/components/Art.tsx](src/components/Art.tsx), [src/components/Guide.tsx](src/components/Guide.tsx), [src/styles](src/styles) | WebGL wave, SVG illustration, interactive guide and responsive glass styling |
+| [src/reports](src/reports) | PDF download controls and report layout |
+| [ai-chats](ai-chats) | Original Codex conversation in Markdown and its attached images |
 | [tests](tests) | Unit tests, Chrome interaction checks and benchmark |
 | [docs](docs) | Screenshots and the original [planning brief](docs/engineering-brief.md) |
 
@@ -72,7 +78,7 @@ The Playwright tests use installed Google Chrome. They start the preview automat
 
 ### Local results
 
-- 31 unit tests and 28 browser tests cover exact lookups, typed mistakes, all 40 state and status combinations, missing data, touch and keyboard interaction, paging, comparison, mobile layouts, and automated accessibility checks.
+- 31 unit tests and 29 browser tests cover exact lookups, typed mistakes, all 40 state and status combinations, missing data, touch and keyboard interaction, paging, PDF downloads, comparison, mobile layouts, and automated accessibility checks.
 - The [benchmark](tests/bench.ts) made 4,264 changed queries with fixed insertions, deletions, substitutions and adjacent swaps. Each original field value defines the set of expected CINs. Mean Recall@5 was 100%. None of ten negative examples returned records. The cases helped tune the matcher, so these scores cannot predict accuracy on unseen inputs.
 - On a Core i5-12500H with Node 24.24.0, the 95th percentile was 1.82 ms over 4,278 warm search calls. A local Chrome run measured 24.9 ms at the 95th percentile over 50 edits including two animation frames. Hardware and browser load affect both numbers.
 

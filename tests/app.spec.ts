@@ -153,6 +153,10 @@ test('accessibility audit', async ({ page }) => {
     const homeAudit = await new AxeBuilder({ page }).analyze()
     expect(homeAudit.violations.map((v) => [v.id, v.nodes[0].failureSummary])).toEqual([])
     await page.getByRole('button', { name: 'Chandika Textiles' }).click()
+    // Measure settled colours after the results fade in, as on the homepage.
+    await page.locator('.results').evaluate(async (node) => {
+      await Promise.all(node.getAnimations({ subtree: true }).map((a) => a.finished))
+    })
     const audit = await new AxeBuilder({ page }).analyze()
     expect(audit.violations.map((v) => [v.id, v.nodes[0].failureSummary])).toEqual([])
   }
@@ -232,24 +236,28 @@ test('reduced motion and unavailable WebGL still allow a search', async ({ page 
   await expect(page.locator('table')).toBeVisible()
 })
 
-test('wheels cancel, sound toggle, reset and mouse wheel', async ({ page }) => {
+test('wheels cancel, default tick sound, reset and mouse wheel', async ({ page }) => {
   await page.getByRole('button', { name: 'Chandika Textiles' }).click()
   const trigger = page.getByRole('button', { name: /^State ·/ })
   await trigger.click()
-  const sound = page.getByRole('switch', { name: 'Tick sound' })
-  await expect(sound).not.toBeChecked()
-  await sound.click()
-  await expect(sound).toBeChecked()
+  await expect(page.getByRole('switch')).toHaveCount(0)
+  await page.evaluate(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      start.apply(this, args)
+      if (this.buffer?.length) document.body.dataset.tickPlayed = 'true'
+    }
+  })
   const wheel = page.getByRole('spinbutton', { name: 'State', exact: true })
   await wheel.hover()
   await page.mouse.wheel(0, 85)
+  await expect(page.locator('body')).toHaveAttribute('data-tick-played', 'true')
   await expect(wheel).toHaveAttribute('aria-valuetext', 'Delhi')
   await page.keyboard.press('Escape')
   await expect(trigger).toHaveText('All states')
   await expect(page.locator('tbody tr')).toHaveCount(5)
   await choose(page, 'State', 'Karnataka')
   await trigger.click()
-  await expect(sound).toBeChecked()
   await page.getByText('Reset', { exact: true }).click()
   await page.getByText('Apply', { exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(5)
@@ -326,3 +334,31 @@ for (const width of [320, 1440]) {
     await expect(pager).toHaveCount(0)
   })
 }
+
+test('PDF downloads include every page or only the chosen company', async ({ page }) => {
+  const { PDFDocument } = await import('pdf-lib')
+  const q = page.getByRole('searchbox')
+  await q.fill('India')
+  await q.press('Enter')
+  const all = page.locator('.report-all button')
+  await expect(all).toBeVisible()
+  const total = parseInt(await page.locator('h2').innerText())
+  expect(total).toBeGreaterThan(20)
+  async function download(selector: string, name: string, pages: number) {
+    const pending = page.waitForEvent('download')
+    await page.locator(selector).first().click()
+    const file = await pending
+    expect(file.suggestedFilename()).toBe('FirmIndex-' + name + '.pdf')
+    const stream = await file.createReadStream()
+    const doc = await PDFDocument.load(await stream.toArray().then(chunks => Buffer.concat(chunks)))
+    expect(doc.getPageCount()).toBe(pages)
+  }
+  await download('.report-all button', 'results-' + total, Math.ceil(total / 4))
+  await choose(page, 'State', 'Maharashtra')
+  const filtered = parseInt(await page.locator('h2').innerText())
+  expect(filtered).toBeLessThan(total)
+  await download('.report-all button', 'results-' + filtered, Math.ceil(filtered / 4))
+  await download('.report-one button', await page.locator('tbody code').first().innerText(), 1)
+  await q.fill('zzzzzzzz')
+  await expect(all).toHaveCount(0)
+})
