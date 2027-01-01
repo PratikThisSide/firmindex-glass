@@ -20,7 +20,7 @@ Press `/` to focus search. Type a query and press Enter, or choose an example. R
 
 ![Five Chandika Textiles companies with separate numbers, states, statuses, dates and capital](docs/screenshots/results.png)
 
-Open any filter to choose a state, status and sort order. Scroll, tap or use the arrow keys, then choose **Apply**. Escape cancels changes. If filters hide every match, **Clear filters** keeps the query. Select up to three companies across searches to compare them side by side. Click the copy icon beside a CIN to copy it.
+Open any filter to choose a state, status and sort order. Scroll, tap or use the arrow keys, then check the match count on **Apply** before confirming. Escape cancels changes. If filters hide every match, **Clear filters** keeps the query. Select up to three companies across searches and use **Compare** in the results header. Returning home hides the button and keeps your selections. Click the copy icon beside a CIN to copy it.
 
 <table><tr><td width="75%"><img src="docs/screenshots/filters.png" alt="State, status and sort order in one keyboard-accessible dialog"></td><td><img src="docs/screenshots/mobile.png" alt="Company cards on a 390-pixel phone viewport"></td></tr></table>
 
@@ -72,7 +72,7 @@ The Playwright tests use installed Google Chrome. They start the preview automat
 
 ### Local results
 
-- 31 unit tests and 26 browser tests cover exact lookups, typed mistakes, all 40 state and status combinations, missing data, touch and keyboard interaction, paging, comparison, mobile layouts, and automated accessibility checks.
+- 31 unit tests and 28 browser tests cover exact lookups, typed mistakes, all 40 state and status combinations, missing data, touch and keyboard interaction, paging, comparison, mobile layouts, and automated accessibility checks.
 - The [benchmark](tests/bench.ts) made 4,264 changed queries with fixed insertions, deletions, substitutions and adjacent swaps. Each original field value defines the set of expected CINs. Mean Recall@5 was 100%. None of ten negative examples returned records. The cases helped tune the matcher, so these scores cannot predict accuracy on unseen inputs.
 - On a Core i5-12500H with Node 24.24.0, the 95th percentile was 1.82 ms over 4,278 warm search calls. A local Chrome run measured 24.9 ms at the 95th percentile over 50 edits including two animation frames. Hardware and browser load affect both numbers.
 

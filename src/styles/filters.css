@@ -1,124 +1,165 @@
-button.wheel-trigger {
-  padding: 0 36px 0 39px;
-  font-weight: 550;
+.results .bar button.wheel-trigger {
+  background: linear-gradient(160deg, #ffffffec, #f4fffdad);
+  padding: 0 38px 0 40px;
+  border-radius: 15px;
+  min-height: 48px;
+  font-weight: 650;
+  color: #193e40;
   white-space: normal;
+  border: 1px solid #ffffff;
 }
-button.wheel-trigger.sort {
-  border-radius: var(--pill);
+.results .bar .wheel-trigger svg {
+  color: var(--teal);
+}
+.results .bar button.wheel-trigger:is(:hover, .applied) {
+  background: #ddf7f0;
+  border-color: #82c9b8;
 }
 dialog.picker {
-  width: 598px;
-  max-width: calc(100% - 24px);
-  padding: 20px 24px 24px;
+  width: 788px;
+  max-width: calc(100% - 32px);
   max-height: 95dvh;
+  padding: 32px;
+  background: linear-gradient(132deg, #fffffffa, #f2fcfaf5 55%, #e3f5f3ed);
+  overscroll-behavior: contain;
 }
 .picker-title,
-.picker-actions,
-.picker-title h2,
-.wheel-label {
+.picker-heading,
+.wheel-label,
+.picker-actions {
   display: flex;
   align-items: center;
 }
-.picker-title,
-.picker-actions {
+.picker-title {
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+}
+.picker-heading {
+  gap: 16px;
+}
+.picker-heading > span {
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+  background: linear-gradient(#e5faf4, #c7eee6);
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  box-shadow: var(--lift);
 }
 .picker-title h2 {
-  font-size: 21px;
-  gap: 11px;
-  letter-spacing: -0.6px;
+  font-size: 26px;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
 }
-.picker-title h2 svg {
-  color: var(--teal);
+.picker-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 5px 0 0;
 }
 .picker-title button {
   width: 44px;
-  color: #28484a;
-}
-.picker-title button svg {
-  width: 19px;
+  flex: none;
+  color: #345555;
+  border-radius: 14px;
 }
 .drums {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  isolation: isolate;
-  border: 1px solid #fff;
-  padding: 12px 6px 6px;
-  border-radius: 24px;
-  margin-top: 16px;
-  background: linear-gradient(160deg, #c7e2e34f, #f9ffff78);
-  box-shadow:
-    inset 0 3px 14px #346b740e,
-    0 2px 2px #4a908411;
+  gap: 16px;
+  margin: 30px 0;
   text-align: center;
 }
-.drums > div {
-  position: relative;
-  min-width: 0;
+.wheel-label {
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 12px;
 }
-.drums > div + div:before {
+.wheel-label svg {
+  color: var(--teal);
+}
+.well {
+  position: relative;
+  background: linear-gradient(160deg, #e6f3f0bd, #faffffee 54%, #e3f3f2c9);
+  border: 1px solid #d5e8e5;
+  border-radius: 21px;
+  box-shadow:
+    inset 0 2px 6px #2162550a,
+    0 1px 2px #fff;
+  padding: 4px 8px;
+}
+.well:has(.drum[role='spinbutton'])::before,
+.drum button[aria-pressed='true'] {
+  border: 1px solid #8bd4c2;
+  background: linear-gradient(165deg, #e0faf1, #c6f0e7);
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 2px #fff,
+    0 4px 10px #0058490d;
+}
+.well:has(.drum[role='spinbutton'])::before {
   content: '';
   position: absolute;
-  height: 72%;
-  left: 0;
-  top: 15%;
-  width: 1px;
-  background: linear-gradient(transparent, #93b8b6aa, transparent);
+  top: 50%;
+  translate: 0 -50%;
+  height: 52px;
+  inset-inline: 8px;
+  pointer-events: none;
 }
-.wheel-label {
-  font-size: 13px;
-  color: #324f55;
-  font-weight: 650;
-  justify-content: center;
-  height: 24px;
+.well:has(.drum[role='spinbutton']:focus-visible)::before {
+  outline: 2px solid #007568;
+  outline-offset: 1px;
 }
 .wheel-step {
   width: 100%;
-  height: 36px;
-  min-height: 36px;
+  min-height: 44px;
+  border-radius: 14px;
   color: var(--teal);
-  border-radius: var(--pill);
+}
+.wheel-step svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
 }
 .wheel-step.prev svg {
   transform: rotate(180deg);
 }
 .wheel-step:not(:disabled):hover {
-  background: #ffffff80;
+  background: #ffffffbf;
 }
 .wheel-step:disabled {
-  opacity: 0.23;
+  opacity: 0.25;
 }
 .drum {
-  background: transparent;
   border: 0;
-  color: #445e64;
-  font-size: 15px;
-  line-height: 1.18;
+  background: transparent;
+  color: #50686b;
+  font-size: 16px;
+  line-height: 1.2;
   cursor: grab;
-  border-radius: 12px;
+}
+.drum[role='spinbutton'] {
+  mask-image: linear-gradient(
+    transparent 11%,
+    #000 29%,
+    #000 71%,
+    transparent 89%
+  );
+}
+.drum:active {
+  cursor: grabbing;
 }
 .drum ul {
+  list-style: none;
   margin: 0;
   padding-inline: 0;
-  list-style: none;
 }
-.drums:before {
-  content: '';
-  position: absolute;
-  inset-inline: 6px;
-  top: calc(50% + 15px);
-  height: 44px;
-  transform: translateY(-50%);
-  border-radius: var(--pill);
-  background: linear-gradient(#fffffffa, #f0fffcce 55%, #e1f8f5c4);
-  border: 1px solid #fff;
-  box-shadow:
-    0 4px 14px #1b756620,
-    0 1px 2px #18534f18,
-    inset 0 -2px 4px #82c9bc3b;
-  pointer-events: none;
+.drum li,
+.drum button {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .drum > div {
   background: transparent;
@@ -126,20 +167,16 @@ dialog.picker {
 }
 .drum li[data-center],
 .drum button[aria-pressed='true'] {
-  font-weight: 650;
-  color: #005f54;
+  color: #00594f;
+  font-weight: 750;
 }
-.drum li {
-  text-wrap: balance;
+.picker-actions {
+  border-top: 1px solid #cce3df;
+  padding-top: 24px;
+  gap: 14px;
 }
-.drum:active {
-  cursor: grabbing;
-}
-.picker .wheel-hint {
-  text-align: center;
-  margin: 10px 0 16px;
-  font-size: 13px;
-  color: #425e63;
+.picker-actions > span {
+  min-height: 44px;
 }
 .picker-actions [role='switch'] {
   border-radius: 30px;
@@ -169,30 +206,76 @@ dialog.picker {
   font-weight: 550;
   line-height: 44px;
 }
-.picker-reset {
+
+.picker-actions .picker-reset,
+.picker-actions .primary {
+  height: 52px;
+  border-radius: 15px;
+  gap: 10px;
+  font-size: 15px;
+  padding: 0 22px;
+  min-width: 0;
+  width: auto;
+}
+.picker-actions .picker-reset {
   margin-left: auto;
-  padding: 0 18px;
-  color: #234849;
+  background: #ffffffc9;
+  border: 1px solid #d5e6e3;
+  color: #24494a;
 }
 .picker-actions .primary {
-  width: auto;
-  min-width: 114px;
-  padding: 0 21px;
-  height: 44px;
+  min-width: 200px;
 }
-.picker-actions .primary svg {
+.picker-actions .primary svg,
+.picker-actions .primary span {
   display: block;
 }
+.match-count {
+  font-size: 13px;
+  font-weight: 550;
+  border-left: 1px solid #ffffff66;
+  padding-left: 12px;
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
 .picker :focus-visible {
-  outline: 2px solid #007568;
+  outline: 2px solid var(--teal);
   outline-offset: 1px;
 }
-.drum:focus-visible {
+.picker .drum:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px #007568;
+  box-shadow: none;
+}
+@media (max-width: 740px) {
+  dialog.picker {
+    padding: 22px;
+  }
+  .drums {
+    gap: 9px;
+    margin: 22px 0;
+  }
+  .well {
+    padding-inline: 4px;
+  }
+  .well:has(.drum[role='spinbutton'])::before {
+    inset-inline: 4px;
+  }
+  .drum {
+    font-size: 14px;
+  }
+  .picker-actions {
+    gap: 10px;
+  }
+  .picker-actions .primary,
+  .picker-actions .picker-reset {
+    padding-inline: 15px;
+  }
+  .picker-heading > span {
+    display: none;
+  }
 }
 @media (max-width: 700px) {
-  button.wheel-trigger {
+  .results .bar button.wheel-trigger {
     font-size: 13px;
     padding: 0 25px 0 30px;
     justify-content: start;
@@ -200,109 +283,125 @@ dialog.picker {
   button.wheel-trigger.sort {
     justify-self: end;
   }
+}
+@media (max-width: 565px) {
   dialog.picker {
-    padding: 14px;
     max-width: calc(100% - 16px);
-    border-radius: 26px;
+    padding: 20px 12px 16px;
+    border-radius: 24px;
+  }
+  .picker-title {
+    padding-inline: 5px;
   }
   .picker-title h2 {
-    font-size: 19px;
+    font-size: 22px;
+  }
+  .picker-heading p {
+    font-size: 12px;
   }
   .drums {
-    padding-inline: 3px;
-    margin-top: 10px;
-    border-radius: 20px;
+    gap: 6px;
+    margin: 22px 0 14px;
   }
-  .drums:before {
-    inset-inline: 3px;
-    border-radius: 16px;
+  .well {
+    border-radius: 15px;
+    padding: 0 2px;
+  }
+  .well:has(.drum[role='spinbutton'])::before {
+    inset-inline: 2px;
+    border-radius: 10px;
+  }
+  .wheel-label {
+    font-size: 13px;
+    gap: 5px;
   }
   .drum {
-    font-size: clamp(12px, 3.3vw, 15px);
-  }
-  .wheel-label,
-  .picker-actions label {
-    font-size: 13px;
+    font-size: clamp(12px, 3.3vw, 14px);
   }
   .picker-actions {
-    gap: 8px;
-  }
-  .picker-actions .primary,
-  .picker-reset {
-    padding: 0 13px;
-    font-size: 14px;
-    min-width: auto;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 10px;
+    padding-top: 12px;
   }
   .picker-actions > span {
-    gap: 7px;
+    grid-column: 1/-1;
+    justify-content: space-between;
+    flex-direction: row-reverse;
   }
-  .picker-reset svg {
-    display: none;
+  .picker-actions .primary,
+  .picker-actions .picker-reset {
+    margin: 0;
+    padding-inline: 8px;
+    height: 50px;
+    gap: 6px;
+    font-size: 14px;
+    min-width: 0;
+  }
+  .match-count {
+    padding-left: 7px;
+    font-size: 12px;
   }
 }
 @media (max-width: 505px) {
-  button.wheel-trigger:not(.sort) {
+  .results .bar button.wheel-trigger:not(.sort) {
     padding-left: 10px;
   }
 }
 @media (max-width: 360px) {
-  dialog.picker {
-    padding: 10px;
-  }
   button.wheel-trigger.sort {
     justify-self: stretch;
   }
-  .picker-actions {
-    gap: 6px;
+  dialog.picker {
+    padding-inline: 9px;
   }
-  .picker-actions .primary,
-  .picker-reset {
-    padding: 0 11px;
-    font-size: 13px;
+  .wheel-label svg,
+  .picker-actions .primary svg {
+    display: none;
   }
-  .picker-actions label {
-    font-size: 12px;
+  .drums {
+    gap: 4px;
   }
   .drum {
     font-size: 11.8px;
   }
 }
-@media (max-height: 470px) {
-  .picker .wheel-hint {
+@media (max-height: 645px) {
+  dialog.picker {
+    padding-block: 12px;
+  }
+  .picker-heading p,
+  .picker-heading > span {
     display: none;
   }
-  .picker-actions {
-    margin-top: 12px;
+  .drums {
+    margin: 12px 0;
   }
-  .picker .wheel-step {
-    min-height: 24px;
-    height: 24px;
+  .wheel-label {
+    margin-bottom: 4px;
   }
-  .picker .drums {
-    margin-top: 6px;
+  .wheel-step {
+    min-height: 30px;
   }
-  dialog.picker {
-    padding-block: 10px;
-  }
-}
-.drum[role='spinbutton'] {
-  height: 136px !important;
-  mask-image: linear-gradient(transparent, #000 19%, #000 81%, transparent);
-}
-.drum[role='spinbutton']:focus-visible {
-  outline: 2px solid #14766e;
-  outline-offset: -2px;
-}
-.drums:has(.drum:not([role='spinbutton'])):before {
-  display: none;
-}
-.drum button[aria-pressed='true'] {
-  background: #fff;
-  border-radius: 20px;
-}
-@media (max-height: 470px) {
   .drum[role='spinbutton'] {
-    height: 118px !important;
+    height: 145px !important;
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  }
+  .picker-actions {
+    padding-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .well {
+    animation: enter 0.22s backwards;
+  }
+  .drums > div:nth-child(2) .well {
+    animation-delay: 40ms;
+  }
+  .drums > div:nth-child(3) .well {
+    animation-delay: 80ms;
+  }
+  .picker-actions button:hover:not(:disabled) {
+    translate: 0 -1px;
   }
 }

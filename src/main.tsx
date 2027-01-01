@@ -354,15 +354,16 @@ function App() {
             FirmIndex
           </button>
           <div className="tools">
-            {home && (
+            {home ? (
               <a className="help" href="#guide">
                 How it works
               </a>
+            ) : (
+              <button className="outline compare" onClick={() => show(true)}>
+                <Icon name="compare" />
+                Compare{selected.length ? ' (' + selected.length + ')' : ''}
+              </button>
             )}
-            <button className="outline compare" onClick={() => show(true)}>
-              <Icon name="compare" />
-              Compare{selected.length ? ' (' + selected.length + ')' : ''}
-            </button>
           </div>
         </div>
       </header>
@@ -509,6 +510,9 @@ function App() {
                   }
                 >
                   <Filters
+                    countMatches={(s, t) =>
+                      search(index, query, s, t).hits.length
+                    }
                     states={states}
                     statuses={statuses}
                     state={state}

@@ -74,3 +74,61 @@ test('release views and sample data disclosure', async ({ page }) => {
   await expect(page.getByRole('checkbox').first()).toBeInViewport()
   await capture('mobile')
 })
+
+test('filter preview counts draft matches without changing the list', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Chandika Textiles' }).click()
+  await page.getByRole('button', { name: /^State ·/ }).click()
+  const dialog = page.getByRole('dialog')
+  const apply = dialog.getByRole('button', { name: /Apply/ })
+  await expect(apply).toContainText('5 matches')
+  const state = dialog.getByRole('spinbutton', { name: 'State', exact: true })
+  const status = dialog.getByRole('spinbutton', { name: 'Status', exact: true })
+  for (let i = 0; i < 3; i++) await state.press('ArrowDown')
+  await status.press('ArrowDown')
+  await expect(apply).toContainText('1 match')
+  await expect(page.locator('tbody tr')).toHaveCount(5)
+  await status.press('ArrowDown')
+  await expect(apply).toContainText('0 matches')
+  await status.press('ArrowDown')
+  await status.press('ArrowDown')
+  await state.press('ArrowDown')
+  await state.press('ArrowDown')
+  await expect(state).toHaveAttribute('aria-valuetext', 'Maharashtra')
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: width === 1280 ? 800 : 650 })
+    await expect(apply).toBeInViewport({ ratio: 1 })
+    expect(
+      await dialog.evaluate(
+        (el) =>
+          el.scrollWidth <= el.clientWidth &&
+          el.scrollHeight <= el.clientHeight,
+      ),
+    ).toBe(true)
+    if (process.env.SCREENSHOTS === '1')
+      await dialog.screenshot({
+        path: 'test-results/picker-' + width + '.png',
+        animations: 'disabled',
+      })
+  }
+  await page.keyboard.press('Escape')
+  await expect(page.locator('tbody tr')).toHaveCount(5)
+})
+
+test('Compare belongs to results only and keeps selections across searches', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const compare = page.locator('header .compare')
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await expect(compare).toHaveCount(0)
+  await page.getByRole('button', { name: 'Chandika Textiles' }).click()
+  await expect(compare).toBeVisible()
+  await page.getByRole('checkbox').first().check()
+  await page.getByRole('button', { name: 'FirmIndex home' }).click()
+  await expect(compare).toHaveCount(0)
+  await page.getByRole('button', { name: 'Everline Foods' }).click()
+  await expect(compare).toHaveText('Compare (1)')
+})
