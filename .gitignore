@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.taste-skill/
+.env*
+*.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+src/mood-recognition/
+MoodRecognition*
