@@ -3709,3 +3709,25 @@ I’ll update only the original chat export and README. I’ll use GitHub-compat
 
 The README now leads with a live demo link, an animated sequence of three example searches, and a walkthrough of the near-identical companies. I’ll verify that the updated transcript preserves the previous export exactly and that GitHub renders the animation.
 
+## Codex
+
+Pushed successfully to GitHub. ✅
+
+- [Updated README](https://github.com/PratikThisSide/firmindex-glass#readme) — animated search examples, improved layout, navigation and screenshots.
+- [Full unedited AI chat](https://github.com/PratikThisSide/firmindex-glass/blob/main/ai-chats/codex-filesure.md) — 158 recorded messages, with all previous content preserved.
+
+Verified that GitHub serves the animation correctly.
+
+**Only these two files changed.** The application and live website remain untouched.
+
+[View commit](https://github.com/PratikThisSide/firmindex-glass/commit/987f665)
+
+## User
+
+remove the ai chat pdf from github and save this particular chat as markdownfile on github in ai chats as md file
+
+
+## Codex
+
+I’ll check GitHub for a chat PDF, then refresh the Markdown file in `ai-chats` from this conversation’s original record. I’ll leave everything else untouched.
+
