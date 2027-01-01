@@ -1,5 +1,7 @@
 # FirmIndex Glass
 
+[**Open the live app**](https://pratikthisside.github.io/firmindex-glass/) · [Search tests](tests/search.test.ts) · [Browser tests](tests/app.spec.ts)
+
 Search 600 fictional Indian companies by registered name, former name or Corporate Identification Number (CIN). The goal is to help someone distinguish legal entities even when they share a name or the query contains a mistake.
 
 ![FirmIndex search with three example queries and a teal particle wave](docs/screenshots/home.png)
@@ -80,7 +82,7 @@ The first pass returned no results for `ChandkiaTextiles`. Removing spaces worke
 
 ## Deployment
 
-Build with `pnpm build`. Publish only the contents of `dist/` to a static host. Relative Vite asset paths allow GitHub Pages to serve the app under a repository subpath. For branch-based Pages deployments use the root of a dedicated `gh-pages` branch for the built files and keep the source on `main`. A source push alone does not rebuild that branch. Keep documentation and AI exports out of the deployed site.
+The [live site](https://pratikthisside.github.io/firmindex-glass/) uses GitHub Pages. Build with `pnpm build`. Publish only the contents of `dist/` to a static host. Relative Vite asset paths allow GitHub Pages to serve the app under a repository subpath. For branch-based Pages deployments use the root of a dedicated `gh-pages` branch for the built files and keep the source on `main`. A source push alone does not rebuild that branch. Keep documentation and AI exports out of the deployed site.
 
 ## Limits
 
